@@ -1,0 +1,5 @@
+{
+  "tooltip.foodmeter.nutrition": "Nutrition: +%s (shanks: %s)",
+  "tooltip.foodmeter.saturation": "Saturation: %s",
+  "tooltip.foodmeter.always_edible": "Can be eaten when full"
+}

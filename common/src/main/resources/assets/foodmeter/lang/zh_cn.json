@@ -1,0 +1,5 @@
+{
+  "tooltip.foodmeter.nutrition": "饥饿值：+%s（%s 格鸡腿）",
+  "tooltip.foodmeter.saturation": "饱和度：%s",
+  "tooltip.foodmeter.always_edible": "满饥饿度时也可食用"
+}
