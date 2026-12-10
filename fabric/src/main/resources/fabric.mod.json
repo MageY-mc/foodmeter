@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "foodmeter",
+  "version": "${version}",
+  "name": "FoodMeter",
+  "description": "Shows saturation, held-food restore previews, and food tooltips on Minecraft 26.3+.",
+  "authors": [
+    "MageY-mc"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/foodmeter",
+    "sources": "https://github.com/MageY-mc/foodmeter",
+    "issues": "https://github.com/MageY-mc/foodmeter/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/foodmeter/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.mageymc.foodmeter.fabric.FoodMeterFabric"
+    ]
+  },
+  "mixins": [
+    "foodmeter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": ">=26.3",
+    "java": ">=25"
+  }
+}

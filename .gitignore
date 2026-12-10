@@ -1,0 +1,17 @@
+.gradle/
+build/
+**/build/
+run/
+**/run/
+run-client/
+**/run-client/
+run-server/
+**/run-server/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+API_CHEATSHEET.md
+media/
+
