@@ -4,7 +4,9 @@
   "package": "io.github.mageymc.foodmeter.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [],
-  "client": [],
+  "client": [
+    "HudFoodMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
