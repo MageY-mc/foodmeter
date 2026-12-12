@@ -31,17 +31,38 @@ public final class FoodPreviewMath {
      * Computes a smooth breathing opacity in [minAlpha, maxAlpha] for pulsing held-food previews.
      */
     public static float pulseAlpha(long nowMs, float minAlpha, float maxAlpha) {
-        double phase = (nowMs % PULSE_PERIOD_MS) * (2.0 * Math.PI / PULSE_PERIOD_MS);
+        double phase = Math.floorMod(nowMs, PULSE_PERIOD_MS) * (2.0 * Math.PI / PULSE_PERIOD_MS);
         double fraction = (1.0 - Math.cos(phase)) * 0.5;
         return (float) (minAlpha + ((double) maxAlpha - minAlpha) * fraction);
     }
 
     /**
-     * Finds the edible FoodProperties in the player's main hand first, then offhand; null if neither is food.
+     * Finds the first currently edible food in the player's main hand or offhand; null if neither can be eaten.
      */
     public static @Nullable FoodProperties findHeldFood(Player player) {
-        FoodProperties mainHand = player.getMainHandItem().get(DataComponents.FOOD);
-        return mainHand != null ? mainHand : player.getOffhandItem().get(DataComponents.FOOD);
+        return selectEdibleFood(
+                player.getMainHandItem().get(DataComponents.FOOD),
+                player.getOffhandItem().get(DataComponents.FOOD),
+                player.canEat(false),
+                player.canEat(true));
+    }
+
+    static @Nullable FoodProperties selectEdibleFood(
+            @Nullable FoodProperties mainHand,
+            @Nullable FoodProperties offHand,
+            boolean canEatNormal,
+            boolean canEatAlways) {
+        if (isEdible(mainHand, canEatNormal, canEatAlways)) {
+            return mainHand;
+        }
+        if (isEdible(offHand, canEatNormal, canEatAlways)) {
+            return offHand;
+        }
+        return null;
+    }
+
+    private static boolean isEdible(@Nullable FoodProperties food, boolean canEatNormal, boolean canEatAlways) {
+        return food != null && (food.canAlwaysEat() ? canEatAlways : canEatNormal);
     }
 
     /**

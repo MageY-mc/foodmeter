@@ -1,8 +1,11 @@
 package io.github.mageymc.foodmeter;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import net.minecraft.world.food.FoodProperties;
 import org.junit.jupiter.api.Test;
 
 class FoodPreviewMathTest {
@@ -32,6 +35,22 @@ class FoodPreviewMathTest {
         assertEquals(0.25F, FoodPreviewMath.pulseAlpha(0, 0.25F, 0.85F), 0.001F);
         assertEquals(0.85F, FoodPreviewMath.pulseAlpha(600, 0.25F, 0.85F), 0.001F);
         assertEquals(0.25F, FoodPreviewMath.pulseAlpha(1200, 0.25F, 0.85F), 0.001F);
+        assertEquals(0.85F, FoodPreviewMath.pulseAlpha(-600, 0.25F, 0.85F), 0.001F);
+    }
+
+    @Test
+    void fallsBackToAlwaysEdibleOffhandFoodWhenFull() {
+        FoodProperties steak = new FoodProperties(8, 12.8F, false);
+        FoodProperties goldenApple = new FoodProperties(4, 9.6F, true);
+
+        // Full hunger: main hand steak cannot be eaten, so fall back to offhand golden apple.
+        assertSame(goldenApple, FoodPreviewMath.selectEdibleFood(steak, goldenApple, false, true));
+        // Hungry: main hand takes priority.
+        assertSame(steak, FoodPreviewMath.selectEdibleFood(steak, goldenApple, true, true));
+        // Creative / invulnerable: neither hand can be eaten.
+        assertNull(FoodPreviewMath.selectEdibleFood(steak, goldenApple, false, false));
+        // Full hunger with two normal foods: nothing to preview.
+        assertNull(FoodPreviewMath.selectEdibleFood(steak, new FoodProperties(5, 6.0F, false), false, true));
     }
 
     @Test

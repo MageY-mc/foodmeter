@@ -39,7 +39,7 @@ public final class FoodHudOverlay {
 
         if (cfg.showHeldFoodPreview) {
             FoodProperties held = FoodPreviewMath.findHeldFood(player);
-            if (held != null && player.canEat(held.canAlwaysEat())) {
+            if (held != null) {
                 int afterFood = FoodPreviewMath.previewFoodLevel(food, held.nutrition());
                 float afterSaturation = FoodPreviewMath.previewSaturation(afterFood, saturation, held.saturation());
                 float alpha = cfg.pulsePreview
